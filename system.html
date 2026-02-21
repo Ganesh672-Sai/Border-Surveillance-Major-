@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surveillance System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Background */
+body {
+  background: linear-gradient(135deg, #020b18, #001020, #001a33);
+  background-size: 300% 300%;
+  animation: bgMove 10s infinite ease-in-out;
+  color: white;
+  min-height: 100vh;
+  padding: 30px;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Title */
+.title {
+  text-align: center;
+  font-size: 2.3rem;
+  margin-bottom: 30px;
+  color: #00eaff;
+}
+
+/* Grid for cameras */
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+  padding: 20px;
+}
+
+/* Camera box */
+.cam-box {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 15px;
+  padding: 15px;
+  height: 260px;
+  position: relative;
+  box-shadow: 0 0 25px rgba(0,255,255,0.15);
+  transition: 0.3s;
+}
+
+.cam-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 40px rgba(0,255,255,0.4);
+}
+
+/* Fake video screen */
+.cam-screen {
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  background: url('https://i.imgur.com/OO8VY9M.gif') center/cover;  
+  border: 2px solid rgba(0,255,255,0.3);
+}
+
+/* Label */
+.cam-label {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: #d8faff;
+  text-align: center;
+}
+
+/* Recording dot */
+.record-dot {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  height: 12px;
+  width: 12px;
+  background: red;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+</style>
+
+</head>
+<body>
+
+<h1 class="title">Surveillance System – Real-Time Monitoring</h1>
+
+<div class="camera-grid">
+
+    <div class="cam-box">
+        <div class="record-dot"></div>
+        <div class="cam-screen"></div>
+        <div class="cam-label">Sector A – Main Border Gate</div>
+    </div>
+
+    <div class="cam-box">
+        <div class="record-dot"></div>
+        <div class="cam-screen"></div>
+        <div class="cam-label">Checkpoint 4 – East Tower</div>
+    </div>
+
+    <div class="cam-box">
+        <div class="record-dot"></div>
+        <div class="cam-screen"></div>
+        <div class="cam-label">Forest Region – Night Mode</div>
+    </div>
+
+    <div class="cam-box">
+        <div class="record-dot"></div>
+        <div class="cam-screen"></div>
+        <div class="cam-label">Thermal Camera – Heat Activity</div>
+    </div>
+
+</div>
+
+</body>
+</html>

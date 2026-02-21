@@ -1,0 +1,112 @@
+/* GENERAL */
+*{
+  margin: 0; padding:0;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #020b18, #001020, #001a33);
+  color: white;
+}
+
+/* HEADER */
+.header {
+  padding: 20px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(0,0,0,0.3);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+  font-size: 1.6rem;
+  color: #00eaff;
+}
+
+.nav a {
+  margin-left: 25px;
+  color: #dfffff;
+  text-decoration: none;
+}
+
+.nav .active, .nav a:hover {
+  color: #00eaff;
+}
+
+/* MAIN */
+.main {
+  padding: 40px;
+}
+
+/* ALERT CARDS */
+.grid {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.alert-card {
+  flex: 1;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 1.3rem;
+  color: white;
+  box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+.alert-card p {
+  font-size: 2.8rem;
+  margin-top: 10px;
+}
+
+.red { background: rgba(255,0,0,0.3); border: 1px solid #ff3b3b; }
+.yellow { background: rgba(255,165,0,0.3); border: 1px solid #ffae00; }
+.blue { background: rgba(0,162,255,0.3); border: 1px solid #00aaff; }
+
+/* CHARTS */
+.charts {
+  display: flex;
+  gap: 30px;
+}
+
+.chart-box {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+/* LOG TABLE */
+.logs {
+  margin-top: 50px;
+}
+
+.logs table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: rgba(255,255,255,0.05);
+}
+
+.logs th, .logs td {
+  padding: 12px;
+  text-align: center;
+}
+
+.logs tr:nth-child(even) {
+  background: rgba(255,255,255,0.03);
+}
+
+.red-text { color: #ff4d4d; }
+.yellow-text { color: #ffcc33; }
+.blue-text { color: #3bbaff; }
+
+/* FOOTER */
+.footer{
+  padding: 15px;
+  text-align: center;
+  margin-top: 40px;
+  background: rgba(0,0,0,0.3);
+}

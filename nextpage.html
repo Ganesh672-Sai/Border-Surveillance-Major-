@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Border Surveillance - Menu</title>
+<link rel="stylesheet" href="nextstyle.css" />
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <h2 class="logo">BORDER SURVEILLANCE</h2>
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+</header>
+
+
+<!-- CHATBOT ICON -->
+<div id="chatbot-icon">💬</div>
+
+<!-- CHATBOT WINDOW -->
+<div id="chatbot-box">
+    <div class="chat-header">
+        <span>AI Security Assistant</span>
+        <button id="close-chat">✖</button>
+    </div>
+
+    <div id="chat-log"></div>
+
+    <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type your message..." />
+        <button id="send-btn">➤</button>
+    </div>
+</div>
+
+<link rel="stylesheet" href="chatbot.css">
+<script src="chatbot.js"></script>
+
+<!-- MAIN CONTENT -->
+<section class="container">
+    <div class="card" onclick="goPage1()">
+        <h3>Surveillance System</h3>
+        <p>Open real-time monitoring dashboard</p>
+    </div>
+
+    <div class="card" onclick="goPage2()">
+        <h3>Security Analytics</h3>
+        <p>View alerts, reports, and intelligence</p>
+    </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2025 Border Surveillance System | All Rights Reserved</p>
+</footer>
+
+<script>
+function goPage1() {
+    window.location.href = "system.html";   // page 3
+}
+
+function goPage2() {
+    window.location.href = "analytics.html";  // page 4
+}
+</script>
+
+</body>
+</html>

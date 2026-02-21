@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Boarder Surveillance — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #061021;
+      --bg2: #052b3a;
+      --accent: #7be2ff;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Orbitron,system-ui,Segoe UI,Roboto,Arial}
+    body{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--accent);}
+
+    /* Animated nebula background */
+    .bg-wrap{position:fixed;inset:0;overflow:hidden;z-index:0}
+    .bg-wrap::before, .bg-wrap::after{
+      content:"";position:absolute;inset:-20%  -10% -10% -20%;background:radial-gradient(closest-side, rgba(123,226,255,0.08), transparent 40%);filter:blur(80px);animation:drift 18s linear infinite;mix-blend-mode:screen;}
+    .bg-wrap::after{left:auto;right:-15%;top:-10%;background:radial-gradient(closest-side, rgba(255,255,255,0.04), transparent 30%);animation-duration:26s}
+    @keyframes drift{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-8%) rotate(360deg)}}
+
+    /* card */
+    .card{position:relative;z-index:2;width:min(920px,92%);min-height:420px;border-radius:18px;padding:48px;display:grid;place-items:center;gap:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 40px rgba(2,6,23,0.7);backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.04)}
+
+    .title{
+      font-size:clamp(36px,6vw,88px);letter-spacing:4px;text-transform:uppercase;display:inline-block;line-height:0.9;cursor:pointer;padding:12px 28px;border-radius:12px;transition:transform .28s ease,box-shadow .28s ease;position:relative;user-select:none
+    }
+
+    /* neon glow effect */
+    .title::after{
+      content:"";position:absolute;inset:0;border-radius:12px;box-shadow:0 0 40px rgba(123,226,255,0.14), inset 0 1px 0 rgba(255,255,255,0.02);opacity:0;transition:opacity .28s ease}
+    .title:hover{transform:translateY(-6px) scale(1.02)}
+    .title:hover::after{opacity:1}
+
+    /* animated underline */
+    .title .underline{display:block;height:8px;width:100%;border-radius:8px;margin-top:12px;background:linear-gradient(90deg, transparent, rgba(123,226,255,0.18), transparent);transform-origin:left;animation:flow 2.5s linear infinite}
+    @keyframes flow{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+    /* small hint */
+    .hint{font-size:13px;color:rgba(123,226,255,0.6);opacity:0.95}
+
+    /* details page */
+    .details{display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+    .details.show{display:flex}
+    .back-btn{margin-top:22px;padding:10px 16px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+
+    /* ripple */
+    .ripple{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.7}
+
+    /* responsive */
+    @media (max-width:520px){.card{padding:30px}.title{padding:10px 18px;font-size:40px}}
+  </style>
+</head>
+<body>
+  <div class="bg-wrap" aria-hidden></div>
+  <main class="card" role="main">
+    <section id="home">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+        <div id="clickable" class="title" tabindex="0" role="link" aria-label="Open Boarder Surveillance">
+          Boarder Surveillance
+          <span class="underline" aria-hidden></span>
+        </div>
+        <div class="hint">Click the title to open the next page</div>
+      </div>
+    </section>
+
+    <section id="details" class="details" aria-hidden="true">
+      <div>
+        <h2 style="font-size:28px;margin:0 0 8px">Boarder Surveillance — Details</h2>
+        <p style="max-width:720px;line-height:1.5;color:rgba(123,226,255,0.8)">This page represents the next screen after clicking the homepage title. You can replace this content with your project summary, images, or navigation to other sections. The current file is a single-page demo that smoothly animates between the home and details views.</p>
+        <button id="back" class="back-btn" aria-label="Go back to home">← Back to Home</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const clickable = document.getElementById('clickable');
+    const details = document.getElementById('details');
+    const home = document.getElementById('home');
+    const back = document.getElementById('back');
+
+    function createRipple(x,y){
+      const r = document.createElement('span');
+      r.className='ripple';
+      r.style.left = x + 'px';
+      r.style.top = y + 'px';
+      r.style.width = r.style.height = '20px';
+      r.style.background = 'radial-gradient(circle, rgba(123,226,255,0.35), rgba(123,226,255,0.06))';
+      document.querySelector('.card').appendChild(r);
+      const final = Math.max(window.innerWidth, window.innerHeight) * 1.2;
+      requestAnimationFrame(()=>{
+        r.style.transition = 'width .6s ease,height .6s ease,opacity .6s ease';
+        r.style.width = r.style.height = final + 'px';
+        r.style.opacity = 0;
+      });
+      setTimeout(()=>r.remove(),700);
+    }
+
+    function openDetails(e){
+      // keyboard support
+      if(e && e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      const rect = clickable.getBoundingClientRect();
+      const x = rect.left + rect.width/2;
+      const y = rect.top + rect.height/2;
+      createRipple(x,y);
+      // animate out home
+      home.style.transition = 'opacity .42s ease, transform .42s ease';
+      home.style.opacity = 0; home.style.transform = 'scale(.98) translateY(-8px)';
+      setTimeout(()=>{
+        home.style.display='none';
+        details.classList.add('show');
+        details.setAttribute('aria-hidden','false');
+        history.pushState({page:'details'}, 'Details', '#details');
+      },420);
+    }
+
+    function goHome(){
+      details.classList.remove('show');
+      details.setAttribute('aria-hidden','true');
+      home.style.display='block';
+      setTimeout(()=>{home.style.opacity=1;home.style.transform='none';},30);
+      history.pushState({page:'home'}, 'Home', '#');
+    }
+
+    clickable.addEventListener('click', openDetails);
+    clickable.addEventListener('keydown', openDetails);
+    back.addEventListener('click', goHome);
+
+    // Handle direct linking
+    if(location.hash === '#details'){
+      setTimeout(()=>openDetails(), 120);
+    }
+
+    // Accessibility: focus styles
+    clickable.addEventListener('focus', ()=>{clickable.style.outline='2px solid rgba(123,226,255,0.18)';clickable.style.outlineOffset='6px'});
+    clickable.addEventListener('blur', ()=>{clickable.style.outline='none'});
+  </script>
+</body>
+</html>

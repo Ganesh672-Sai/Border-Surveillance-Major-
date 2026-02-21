@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Analytics</title>
+
+    <link rel="stylesheet" href="analytics.css" />
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">BORDER SURVEILLANCE</div>
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="settings.html">Settings</a>
+        <a href="nextpage.html">Menu</a>
+        <a class="active" href="analytics.html">Analytics</a>
+    </div>
+</div>
+
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- ALERT SUMMARY CARDS -->
+    <div class="grid">
+        <div class="alert-card red">
+            <h2>Critical Alerts</h2>
+            <p id="criticalCount">14</p>
+        </div>
+
+        <div class="alert-card yellow">
+            <h2>Warning Alerts</h2>
+            <p id="warningCount">32</p>
+        </div>
+
+        <div class="alert-card blue">
+            <h2>Information Logs</h2>
+            <p id="infoCount">87</p>
+        </div>
+    </div>
+
+    <!-- CHARTS SECTION -->
+    <div class="charts">
+
+        <div class="chart-box">
+            <h3>Intrusion Attempts - Last 7 Days</h3>
+            <canvas id="intrusionChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>Alert Types Distribution</h3>
+            <canvas id="alertPie"></canvas>
+        </div>
+
+    </div>
+
+    <!-- LOG TABLE -->
+    <div class="logs">
+        <h2>Recent Alerts</h2>
+
+        <table>
+            <tr>
+                <th>Time</th>
+                <th>Type</th>
+                <th>Location</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>22:14</td>
+                <td class="red-text">Critical</td>
+                <td>Sector 12</td>
+                <td>Flagged</td>
+            </tr>
+
+            <tr>
+                <td>20:40</td>
+                <td class="yellow-text">Warning</td>
+                <td>Sector 8</td>
+                <td>Monitoring</td>
+            </tr>
+
+            <tr>
+                <td>19:03</td>
+                <td class="blue-text">Info</td>
+                <td>Sector 4</td>
+                <td>Noted</td>
+            </tr>
+
+            <tr>
+                <td>17:22</td>
+                <td class="red-text">Critical</td>
+                <td>Sector 20</td>
+                <td>Flagged</td>
+            </tr>
+
+        </table>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2025 Border Surveillance. All Rights Reserved.
+</div>
+
+<script src="analytics.js"></script>
+</body>
+</html>
